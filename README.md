@@ -5,6 +5,8 @@ Built for the Mastercard Innovation Challenge @ GFF 2026.
 
 ---
 
+This is a fork of [the team repository](https://github.com/Prajwal-Gidde/FraudGuard). [My contribution history](https://github.com/Prajwal-Gidde/FraudGuard/commits?author=n-a-n-d-a-n) covers the fraud detection model, calibration and explanations.
+
 ## What it does
 
 FraudGuard 360 identifies emerging payment-fraud patterns, generates safe high-fidelity synthetic scenarios, detects them with a low-latency ML pipeline, and feeds detection gaps back into the red team for continuous hardening.
@@ -82,8 +84,8 @@ FraudGuard360/
 
 ### Run the full stack locally
 ```bash
-git clone https://github.com/<org>/FraudGuard360.git
-cd FraudGuard360
+git clone https://github.com/n-a-n-d-a-n/FraudGuard.git
+cd FraudGuard
 cp .env.example .env
 docker compose up --build
 ```
