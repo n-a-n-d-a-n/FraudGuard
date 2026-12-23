@@ -7,6 +7,25 @@ Built for the Mastercard Innovation Challenge @ GFF 2026.
 
 This is a fork of [the team repository](https://github.com/Prajwal-Gidde/FraudGuard). [My contribution history](https://github.com/Prajwal-Gidde/FraudGuard/commits?author=n-a-n-d-a-n) covers the fraud detection model, calibration and explanations.
 
+## Explore my fraud detection work
+
+Start with the [model service guide](apps/model_service/README.md). It covers synthetic data generation, training, calibration and model registration. The [FastAPI implementation](apps/model_service/main.py) exposes the following checks.
+
+| Question | Request | What to inspect |
+| --- | --- | --- |
+| Which model is running? | `GET /api/v1/model/info` | Check the version and whether the model came from the registry or a local fallback. |
+| How did it score the transaction? | `POST /api/v1/model/predict` | Compare the probability, risk score and risk category. Record the model version with the result. |
+| Which features influenced the score? | `GET /api/v1/model/explain/{transaction_id}` | Supply the same feature values as query parameters and inspect the SHAP contributions. |
+
+After training, run the [model tests](apps/model_service/tests/test_model.py) from the module directory with its environment active.
+
+```bash
+cd apps/model_service
+python -m pytest -q tests/test_model.py
+```
+
+The suite covers probability bounds, direct and wrapped feature payloads, and a mocked feature service. The mock lets you check the prediction contract independently of the rest of the team stack.
+
 ## What it does
 
 FraudGuard 360 identifies emerging payment-fraud patterns, generates safe high-fidelity synthetic scenarios, detects them with a low-latency ML pipeline, and feeds detection gaps back into the red team for continuous hardening.
