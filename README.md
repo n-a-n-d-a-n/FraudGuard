@@ -1,4 +1,13 @@
-﻿# FraudGuard 360
+# FraudGuard 360
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-007E72?style=for-the-badge&amp;logo=fastapi&amp;logoColor=white" />
+  <img alt="XGBoost" src="https://img.shields.io/badge/XGBoost-A64118?style=for-the-badge" />
+  <img alt="LightGBM" src="https://img.shields.io/badge/LightGBM-256C45?style=for-the-badge" />
+  <img alt="MLflow" src="https://img.shields.io/badge/MLflow-2358A5?style=for-the-badge&amp;logo=mlflow&amp;logoColor=white" />
+  <img alt="SHAP" src="https://img.shields.io/badge/SHAP-9E3971?style=for-the-badge" />
+</p>
 
 **Closed-loop Red Team / Blue Team AI system for payment fraud detection.**
 Built for the Mastercard Innovation Challenge @ GFF 2026.
@@ -38,10 +47,16 @@ FraudGuard 360 identifies emerging payment-fraud patterns, generates safe high-f
 
 ## Architecture
 
-```
-Threat Intelligence → Attack Scenarios → Synthetic Data Vault →
-Feature & Graph Layer → ML Models → Decision Engine →
-Live-style Risk API → Feedback/Drift → New Attack Scenarios
+The diagram shows the team’s intended feedback loop. The [local Compose setup](#getting-started) runs a subset of these components.
+
+```mermaid
+flowchart TD
+    Threat["Threat intelligence"] --> Scenarios["Synthetic transaction scenarios"]
+    Scenarios --> Features["Feature and graph processing"]
+    Features --> Model["Fraud model and calibration"]
+    Model --> Decision["Risk scoring and decision rules"]
+    Decision --> Monitoring["Feedback and drift monitoring"]
+    Monitoring -->|New scenarios| Threat
 ```
 
 | Path | Components | Latency Goal | Purpose |
@@ -101,7 +116,7 @@ FraudGuard360/
 - Python 3.10+
 - Node.js (for frontend/dashboard)
 
-### Run the full stack locally
+### Start the services defined in Compose
 ```bash
 git clone https://github.com/n-a-n-d-a-n/FraudGuard.git
 cd FraudGuard
@@ -109,7 +124,15 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Each service exposes its own OpenAPI docs at `/docs` once running.
+Run `docker compose ps` to check the [Compose services](docker-compose.yml). The host port is the one to use from your browser or database client.
+
+| Service | Host port | Container port |
+| --- | ---: | ---: |
+| Threat intelligence | 8001 | 8000 |
+| Synthetic data generator | 8002 | 8000 |
+| PostgreSQL | 5432 | 5432 |
+
+For prediction and SHAP explanations, start the [model service](apps/model_service/README.md) separately. Its standalone API uses port 8000. The Compose file does not start the model service or the frontend.
 
 ---
 
